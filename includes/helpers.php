@@ -62,9 +62,33 @@ class Infobox_Helper
                 true
             );
 
-            wp_localize_script('infobox-controls-util', 'EssentialBlocksLocalize', array(
+            /**
+             * `InfoboxLocalize`, not `EssentialBlocksLocalize`.
+             *
+             * `wp_localize_script()` emits a plain global `var`. Every plugin in
+             * the Essential Blocks family emitted the same name, so the last one
+             * printed replaced everyone else's data, and the bundles read it at
+             * render time: a sibling without `responsiveBreakpoints` printing
+             * last broke this block's editor media queries, and with Essential
+             * Blocks core active this object replaced core's.
+             *
+             * The build maps the bundle's free `EssentialBlocksLocalize` /
+             * `eb_conditional_localize` references onto these names via
+             * `config/localize.js` (see `config/modules.webpack.config.js`).
+             * Keep the two in sync.
+             */
+            wp_localize_script('infobox-controls-util', 'InfoboxLocalize', array(
                 'eb_wp_version' => (float) get_bloginfo('version'),
                 'rest_rootURL' => get_rest_url(),
+                // supportPanel builds image paths off this.
+                'eb_plugins_url' => INFOBOX_ADMIN_URL,
+                'ajax_url' => admin_url('admin-ajax.php'),
+                // typography-control-v2 disables Google fonts only on "false".
+                'googleFont' => 'true',
+                // ebConditionalRegisterBlockType() destructures `all_blocks`, and
+                // supportPanel indexes `all_blocks_default` without a guard.
+                'all_blocks' => (object) array(),
+                'all_blocks_default' => (object) array(),
                 // Read by EBIconPicker in the controls bundle. Without it the picker
                 // hides the Font Awesome library and offers only Dashicons.
                 'fontAwesome' => 'true',
@@ -75,11 +99,11 @@ class Infobox_Helper
             ));
 
             if ($hook == 'post-new.php' || $hook == 'post.php') {
-                wp_localize_script('infobox-controls-util', 'eb_conditional_localize', array(
+                wp_localize_script('infobox-controls-util', 'InfoboxConditionalLocalize', array(
                     'editor_type' => 'edit-post'
                 ));
             } else if ($hook == 'site-editor.php') {
-                wp_localize_script('infobox-controls-util', 'eb_conditional_localize', array(
+                wp_localize_script('infobox-controls-util', 'InfoboxConditionalLocalize', array(
                     'editor_type' => 'edit-site'
                 ));
             }
