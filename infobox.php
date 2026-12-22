@@ -7,9 +7,6 @@
  * Version:         1.3.4
  * Author:          WPDeveloper
  * Author URI:         https://wpdeveloper.net
- * Requires at least: 6.0
- * Tested up to:    7.0
- * Requires PHP:    7.4
  * License:         GPL-3.0-or-later
  * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:     infobox
