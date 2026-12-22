@@ -90,7 +90,7 @@ Google Fonts is provided by Google LLC: [Terms of Service](https://policies.goog
 
 == Changelog ==
 
-= 1.3.4 - 17/12/2026 =
+= 1.3.4 - 22/12/2026 =
 * Fixed: Responsive settings in editor tablet & mobile preview
 * Fixed: Editor settings conflict with other Essential Blocks plugins
 * Improved: Removed unused post meta
